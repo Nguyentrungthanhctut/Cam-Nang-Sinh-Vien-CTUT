@@ -216,7 +216,7 @@
                         </div>
                         <h3 class="text-lg font-bold text-slate-800">Tính Điểm & Dự Báo</h3>
                         <p class="text-sm text-slate-600 mt-2">
-                            Tính điểm hệ 10, hệ 4, lưu GPA học kỳ và dự báo điểm thi cuối kỳ cần đạt.
+                            Tính điểm hệ 10, hệ 4 theo tín chỉ, lưu GPA học kỳ và dự báo điểm thi cuối kỳ cần đạt.
                         </p>
                     </div>
                     <button onclick="switchTab('calculator')" class="mt-4 text-ctut-600 hover:text-ctut-800 text-sm font-bold flex items-center">
@@ -409,7 +409,7 @@
                 <h2 class="text-2xl font-bold text-slate-900 flex items-center">
                     <i class="fa-solid fa-calculator text-ctut-600 mr-3"></i>Kiểm Tra & Đánh Giá Học Phần CTUT
                 </h2>
-                <p class="text-sm text-slate-500">Tính điểm học phần, quy đổi điểm chữ, điểm hệ 4 và dự báo thông minh điểm cuối kỳ cần đạt</p>
+                <p class="text-sm text-slate-500">Tính điểm học phần, quy đổi điểm chữ, điểm hệ 4 theo số tín chỉ và dự báo thông minh điểm cuối kỳ cần đạt</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -420,15 +420,22 @@
                             <i class="fa-solid fa-pen-to-square text-ctut-500 mr-2"></i>Nhập Thông Tin Học Phần
                         </h3>
 
-                        <!-- Tên môn học -->
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Tên môn học / Học phần</label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                                    <i class="fa-solid fa-book"></i>
-                                </span>
-                                <input type="text" id="subject-name" placeholder="Ví dụ: Lập trình Web, Giải tích 1..." 
-                                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ctut-500 focus:border-ctut-500 text-sm font-medium transition">
+                        <!-- Tên môn học & Số tín chỉ -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <div class="sm:col-span-8">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Tên môn học / Học phần</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                        <i class="fa-solid fa-book"></i>
+                                    </span>
+                                    <input type="text" id="subject-name" placeholder="Ví dụ: Lập trình Web..." oninput="calculateGrade()"
+                                        class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ctut-500 focus:border-ctut-500 text-sm font-medium transition">
+                                </div>
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Số tín chỉ</label>
+                                <input type="number" id="subject-credits" step="1" min="1" value="3" placeholder="3" oninput="calculateGrade()"
+                                    class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ctut-500 focus:border-ctut-500 text-sm font-bold text-ctut-700 text-center transition">
                             </div>
                         </div>
 
@@ -526,7 +533,7 @@
                             <h3 class="text-lg font-bold text-slate-800 flex items-center">
                                 <i class="fa-solid fa-square-poll-vertical text-ctut-600 mr-2"></i>Kết Quả Đánh Giá Học Phần
                             </h3>
-                            <span id="subject-display-badge" class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full">Chưa đặt tên môn</span>
+                            <span id="subject-display-badge" class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full">Chưa đặt tên môn (3 TC)</span>
                         </div>
 
                         <!-- Score Cards Grid -->
@@ -573,7 +580,7 @@
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <div class="flex items-center justify-between">
                             <h3 class="text-base font-bold text-slate-800 flex items-center">
-                                <i class="fa-solid fa-list-check text-ctut-600 mr-2"></i>Danh Sách Môn Đã Lưu (Học Kỳ)
+                                <i class="fa-solid fa-list-check text-ctut-600 mr-2"></i>Danh Sách Môn Đã Lưu (Tính GPA Theo Tín Chỉ)
                             </h3>
                             <button onclick="clearSavedSubjects()" class="text-xs text-red-500 hover:text-red-700 font-semibold">
                                 <i class="fa-solid fa-trash mr-1"></i>Xóa tất cả
@@ -585,16 +592,17 @@
                                 <thead>
                                     <tr class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
                                         <th class="py-2.5 px-3 font-bold">Môn học</th>
+                                        <th class="py-2.5 px-3 font-bold text-center">Số TC</th>
                                         <th class="py-2.5 px-3 font-bold text-center">Tỷ lệ</th>
                                         <th class="py-2.5 px-3 font-bold text-center">Điểm 10</th>
                                         <th class="py-2.5 px-3 font-bold text-center">Điểm chữ</th>
                                         <th class="py-2.5 px-3 font-bold text-center">Điểm 4</th>
-                                        <th class="py-2.5 px-3 font-bold text-center">Hành động</th>
+                                        <th class="py-2.5 px-3 font-bold text-center">Xóa</th>
                                     </tr>
                                 </thead>
                                 <tbody id="saved-subjects-tbody" class="divide-y divide-slate-100">
                                     <tr>
-                                        <td colspan="6" class="text-center py-6 text-slate-400 italic">Chưa có môn học nào được lưu vào danh sách.</td>
+                                        <td colspan="7" class="text-center py-6 text-slate-400 italic">Chưa có môn học nào được lưu vào danh sách.</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -604,9 +612,12 @@
                         <div id="gpa-summary-box" class="hidden bg-slate-900 text-white p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3">
                             <div>
                                 <span class="text-xs text-slate-400 uppercase font-semibold">Trung Bình Chung Học Kỳ (GPA Hệ 4)</span>
-                                <div id="gpa-semester-val" class="text-2xl font-black text-amber-400">0.00</div>
+                                <div class="flex items-baseline gap-2.5 mt-0.5">
+                                    <span id="gpa-semester-val" class="text-2xl font-black text-amber-400">0.00</span>
+                                    <span id="gpa-total-credits" class="text-xs text-blue-300 font-bold bg-slate-800 px-2.5 py-0.5 rounded-md border border-slate-700">Tổng: 0 tín chỉ</span>
+                                </div>
                             </div>
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <span id="gpa-semester-rank" class="bg-ctut-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">Chưa xếp loại</span>
                                 <button onclick="syncGPAToScholarship()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-extrabold px-3 py-1.5 rounded-full transition">
                                     <i class="fa-solid fa-award mr-1"></i>Xét học bổng ngay
@@ -656,7 +667,7 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Số tín chỉ đăng ký</label>
-                            <input type="number" id="hb-credits" step="1" min="0" max="40" value="18" oninput="evaluateScholarship()"
+                            <input type="number" id="hb-credits" step="1" min="0" value="18" placeholder="Nhập số tín chỉ" oninput="evaluateScholarship()"
                                 class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-800 text-sm focus:ring-2 focus:ring-ctut-500">
                         </div>
                         <div>
@@ -1026,6 +1037,9 @@
         // Core Grade Calculator & Recommendation Logic
         function calculateGrade() {
             const subjectName = document.getElementById('subject-name').value.trim();
+            const creditsVal = parseInt(document.getElementById('subject-credits').value);
+            const displayCredits = (!isNaN(creditsVal) && creditsVal > 0) ? creditsVal : 0;
+
             const midWeight = parseInt(document.getElementById('mid-weight').value) / 100;
             const finalWeight = parseInt(document.getElementById('final-weight').value) / 100;
             
@@ -1035,7 +1049,7 @@
             const midScore = parseFloat(midInput);
             const finalScore = parseFloat(finalInput);
 
-            document.getElementById('subject-display-badge').innerText = subjectName || 'Chưa đặt tên môn';
+            document.getElementById('subject-display-badge').innerText = `${subjectName || 'Chưa đặt tên môn'} (${displayCredits} TC)`;
 
             let total10 = 0;
             const hasMid = !isNaN(midScore) && midScore >= 0 && midScore <= 10;
@@ -1097,6 +1111,7 @@
         // Save Subject to List & LocalStorage
         function saveCurrentSubject() {
             const subjectName = document.getElementById('subject-name').value.trim();
+            const credits = parseInt(document.getElementById('subject-credits').value);
             const midScore = parseFloat(document.getElementById('mid-score').value);
             const finalScore = parseFloat(document.getElementById('final-score').value);
             const midWeight = parseInt(document.getElementById('mid-weight').value) / 100;
@@ -1104,6 +1119,10 @@
 
             if (!subjectName) {
                 alert('Vui lòng nhập Tên môn học trước khi lưu!');
+                return;
+            }
+            if (isNaN(credits) || credits <= 0) {
+                alert('Vui lòng nhập Số tín chỉ hợp lệ (lớn hơn 0)!');
                 return;
             }
             if (isNaN(midScore) || isNaN(finalScore)) {
@@ -1117,6 +1136,7 @@
             const newSubject = {
                 id: Date.now(),
                 name: subjectName,
+                credits: credits,
                 ratio: `${midWeight*100}%/${finalWeight*100}%`,
                 score10: total10,
                 letter: details.letter,
@@ -1134,25 +1154,30 @@
             calculateGrade();
         }
 
-        // Render Saved Subjects
+        // Render Saved Subjects (Weighted GPA by Credits)
         function renderSavedSubjects() {
             const tbody = document.getElementById('saved-subjects-tbody');
             const gpaBox = document.getElementById('gpa-summary-box');
 
             if (savedSubjects.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-400 italic">Chưa có môn học nào được lưu vào danh sách.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-slate-400 italic">Chưa có môn học nào được lưu vào danh sách.</td></tr>`;
                 gpaBox.classList.add('hidden');
                 return;
             }
 
             let html = '';
-            let totalScore4 = 0;
+            let totalWeightedScore4 = 0;
+            let totalCredits = 0;
 
             savedSubjects.forEach((sub) => {
-                totalScore4 += sub.score4;
+                const subCredits = parseInt(sub.credits) || 1;
+                totalWeightedScore4 += sub.score4 * subCredits;
+                totalCredits += subCredits;
+
                 html += `
                     <tr class="hover:bg-slate-50 transition">
                         <td class="py-2.5 px-3 font-bold text-slate-800">${sub.name}</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-amber-700">${subCredits}</td>
                         <td class="py-2.5 px-3 text-center text-slate-500">${sub.ratio}</td>
                         <td class="py-2.5 px-3 text-center font-bold text-ctut-700">${sub.score10.toFixed(1)}</td>
                         <td class="py-2.5 px-3 text-center font-black text-ctut-600">${sub.letter}</td>
@@ -1168,8 +1193,9 @@
 
             tbody.innerHTML = html;
 
-            const avgGPA = totalScore4 / savedSubjects.length;
+            const avgGPA = totalCredits > 0 ? (totalWeightedScore4 / totalCredits) : 0;
             document.getElementById('gpa-semester-val').innerText = avgGPA.toFixed(2);
+            document.getElementById('gpa-total-credits').innerText = `Tổng: ${totalCredits} tín chỉ`;
             
             let gpaRank = 'Kém';
             if (avgGPA >= 3.6) gpaRank = 'Xuất sắc';
@@ -1184,8 +1210,13 @@
 
         function syncGPAToScholarship() {
             const avgVal = parseFloat(document.getElementById('gpa-semester-val').innerText);
+            const totalCredits = savedSubjects.reduce((sum, s) => sum + (parseInt(s.credits) || 1), 0);
+
             if (!isNaN(avgVal)) {
                 document.getElementById('hb-gpa').value = avgVal.toFixed(2);
+                if (totalCredits > 0) {
+                    document.getElementById('hb-credits').value = totalCredits;
+                }
                 const hasLowScore = savedSubjects.some(s => s.score4 < 1.5 || s.score10 < 5.0);
                 document.getElementById('hb-first-attempt').checked = !hasLowScore;
             }
