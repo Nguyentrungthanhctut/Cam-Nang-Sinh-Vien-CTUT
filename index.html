@@ -666,8 +666,8 @@
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Số tín chỉ đăng ký</label>
-                            <input type="number" id="hb-credits" step="1" min="0" value="18" placeholder="Nhập số tín chỉ" oninput="evaluateScholarship()"
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Số tín chỉ đăng ký (0–20)</label>
+                            <input type="number" id="hb-credits" step="1" min="0" max="20" value="18" placeholder="0 - 20" oninput="evaluateScholarship()"
                                 class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-800 text-sm focus:ring-2 focus:ring-ctut-500">
                         </div>
                         <div>
@@ -1214,7 +1214,7 @@
 
             if (!isNaN(avgVal)) {
                 document.getElementById('hb-gpa').value = avgVal.toFixed(2);
-                if (totalCredits > 0) {
+                if (totalCredits >= 0 && totalCredits <= 20) {
                     document.getElementById('hb-credits').value = totalCredits;
                 }
                 const hasLowScore = savedSubjects.some(s => s.score4 < 1.5 || s.score10 < 5.0);
@@ -1242,7 +1242,8 @@
         function evaluateScholarship() {
             const gpa = parseFloat(document.getElementById('hb-gpa').value) || 0;
             const drl = parseFloat(document.getElementById('hb-drl').value) || 0;
-            const credits = parseInt(document.getElementById('hb-credits').value) || 0;
+            const creditsRaw = document.getElementById('hb-credits').value;
+            const credits = creditsRaw === '' ? -1 : parseInt(creditsRaw);
             const semType = document.getElementById('hb-semester-type').value;
             const isRegular = document.getElementById('hb-regular').checked;
             const isFirstAttempt = document.getElementById('hb-first-attempt').checked;
@@ -1259,7 +1260,7 @@
 
             if (!isRegular) reasons.push('Không thuộc diện sinh viên đại học chính quy hệ chuẩn (QĐ 591 không áp dụng cho văn bằng 2 và liên thông).');
             if (semType === 'summer') reasons.push('Học bổng khuyến khích học tập chỉ xét cho các học kỳ chính, không xét học kỳ phụ.');
-            if (semType === 'main' && credits < 15) reasons.push(`Tổng số tín chỉ đăng ký trong học kỳ chính hiện là <b>${credits} tín chỉ</b> (chưa đạt mức tối thiểu <b>15 tín chỉ</b>).`);
+            if (isNaN(credits) || credits < 0 || credits > 20) reasons.push(`Tổng số tín chỉ đăng ký hiện là <b>${isNaN(credits) ? 'trống' : credits + ' tín chỉ'}</b> (chỉ hợp lệ trong phạm vi từ <b>0 – 20 tín chỉ</b>).`);
             if (!isFirstAttempt) reasons.push('Có học phần thi lại hoặc có điểm dưới <b>1,5</b> (thang điểm 4) / dưới <b>5,0</b> (thang điểm 10).');
             if (!noDiscipline) reasons.push('Bị kỷ luật từ mức khiển trách trở lên.');
             if (gpa < 2.5) reasons.push(`Điểm trung bình học tập hiện tại là <b>${gpa.toFixed(2)}</b> (chưa đạt loại Khá từ <b>2,50</b> trở lên).`);
@@ -1287,16 +1288,16 @@
             if (acadRank === 'XS' && drlRank === 'XS') {
                 tier = 'Học bổng Loại Xuất Sắc';
                 formula = '1,2 × Mức học bổng loại Khá';
-                note = 'Chúc mừng! Bạn đạt mức ưu tiên cao nhất trong danh sách xét cấp từ trên xuống của Trường.';
+                note = `Chúc mừng! Với <b>${credits} tín chỉ</b> đăng ký hợp lệ (trong khung 0–20 tín chỉ), bạn đạt mức ưu tiên cao nhất trong danh sách xét cấp từ trên xuống của Trường.`;
             } else if ((acadRank === 'G' && (drlRank === 'T' || drlRank === 'XS')) || (acadRank === 'XS' && drlRank === 'T')) {
                 tier = 'Học bổng Loại Giỏi';
                 formula = '1,1 × Mức học bổng loại Khá';
-                note = 'Bạn đủ điều kiện xét học bổng loại Giỏi (xét theo thứ tự sau nhóm Xuất sắc đến hết quỹ học bổng).';
+                note = `Với <b>${credits} tín chỉ</b> đăng ký hợp lệ (trong khung 0–20 tín chỉ), bạn đủ điều kiện xét học bổng loại Giỏi (xét theo thứ tự sau nhóm Xuất sắc đến hết quỹ học bổng).`;
             } else if (acadRank === 'K' && (drlRank === 'K' || drlRank === 'T' || drlRank === 'XS')) {
                 if (isPriority) {
                     tier = 'Học bổng Loại Khá (Diện Ưu Tiên)';
                     formula = 'Học phí/tháng × 05 tháng';
-                    note = 'Bạn đủ điều kiện xét học bổng loại Khá do có giấy xác nhận thuộc diện gia đình chính sách / hộ nghèo / cận nghèo / khó khăn đột xuất.';
+                    note = `Với <b>${credits} tín chỉ</b> đăng ký hợp lệ (trong khung 0–20 tín chỉ), bạn đủ điều kiện xét học bổng loại Khá do có giấy xác nhận thuộc diện gia đình chính sách / hộ nghèo / cận nghèo / khó khăn đột xuất.`;
                 } else {
                     card.className = 'bg-white p-6 rounded-2xl shadow-sm border-2 border-amber-300 space-y-4';
                     badge.className = 'bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full';
@@ -1311,7 +1312,7 @@
                 if (isPriority) {
                     tier = 'Học bổng Diện GĐCS / HN / HCN / HCKK';
                     formula = 'Xét theo khung diện ưu tiên';
-                    note = 'Bạn có học lực Giỏi/Xuất sắc nhưng ĐRL đạt mức Khá (65–79), đủ điều kiện xét theo nhóm đối tượng ưu tiên tại Mục 3 Điều 3.';
+                    note = `Với <b>${credits} tín chỉ</b> đăng ký hợp lệ (trong khung 0–20 tín chỉ), bạn có học lực Giỏi/Xuất sắc nhưng ĐRL đạt mức Khá (65–79), đủ điều kiện xét theo nhóm đối tượng ưu tiên tại Mục 3 Điều 3.`;
                 } else {
                     card.className = 'bg-white p-6 rounded-2xl shadow-sm border-2 border-amber-300 space-y-4';
                     badge.className = 'bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full';
@@ -1322,10 +1323,6 @@
                     expEl.innerHTML = `Học lực của bạn đã đạt mức <b>Giỏi/Xuất sắc (${gpa.toFixed(2)})</b>, nhưng Điểm rèn luyện hiện ở mức <b>Khá (${drl} điểm)</b>. Nhóm này chỉ xét cho sinh viên thuộc diện GĐCS, hộ nghèo, cận nghèo, khó khăn đột xuất. Bạn cần tối thiểu <b>80 điểm rèn luyện</b> để nhận học bổng loại Giỏi.`;
                     return;
                 }
-            }
-
-            if (semType === 'final' && credits < 15) {
-                note += ' <i>(Lưu ý học kỳ cuối dưới 15 tín chỉ: Nhà trường sẽ căn cứ thêm kết quả học tập và rèn luyện của học kỳ liền kề trước đó).</i>';
             }
 
             card.className = 'bg-white p-6 rounded-2xl shadow-sm border-2 border-emerald-300 space-y-4';
