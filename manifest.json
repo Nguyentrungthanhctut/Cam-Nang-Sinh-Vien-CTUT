@@ -1,0 +1,21 @@
+{
+  "name": "Cẩm Nang Sinh Viên CTUT - Thanhdev Hub",
+  "short_name": "Cẩm Nang CTUT",
+  "description": "Tiện ích tra cứu tuyển sinh, giờ học, bảng điểm GPA, học phí và học bổng cho sinh viên CTUT.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#003375",
+  "theme_color": "#003375",
+  "icons": [
+    {
+      "src": "logoctut.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logoctut.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
