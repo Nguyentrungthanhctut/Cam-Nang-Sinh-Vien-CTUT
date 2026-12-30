@@ -4,11 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cẩm Nang Sinh Viên CTUT - NGUYEN TRUNG THANH (Thanhdev Hub)</title>
+    <meta name="description" content="Cẩm nang sinh viên Đại học Kỹ thuật - Công nghệ Cần Thơ (CTUT): Tra cứu tuyển sinh 22 ngành, lịch giờ học QĐ 839, quản lý bảng điểm theo học kỳ, tính GPA mục tiêu, ước tính học phí và xét học bổng.">
     <meta name="theme-color" content="#003375">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Cẩm Nang CTUT">
+    <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="logoctut.png">
     <link rel="apple-touch-icon" href="logoctut.png">
+
+    <!-- Open Graph / Social Share -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cẩm Nang Sinh Viên CTUT — Thanhdev Hub">
+    <meta property="og:description" content="Tiện ích toàn diện cho sinh viên & thí sinh CTUT: Tuyển sinh 22 ngành, Giờ học QĐ 839, GPA theo học kỳ, Tính điểm mục tiêu, Học phí & Học bổng.">
+    <meta property="og:image" content="logoctut.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cẩm Nang Sinh Viên CTUT — Thanhdev Hub">
+    <meta name="twitter:description" content="Tra cứu tuyển sinh, giờ học, bảng điểm GPA, học phí và học bổng CTUT.">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -55,6 +67,10 @@
         }
         @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
         mark.ctut-highlight { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 4px; font-weight: 700; }
+        .active-period-row { background-color: rgba(16, 185, 129, 0.16) !important; outline: 2px solid #10b981; outline-offset: -2px; font-weight: 700; }
+        .dark .active-period-row { background-color: rgba(16, 185, 129, 0.22) !important; }
+        .combo-chip.active { background-color: #0056b3 !important; color: #ffffff !important; border-color: #0056b3 !important; }
+        .dark .combo-chip.active { background-color: #ff9900 !important; color: #0f172a !important; border-color: #ff9900 !important; }
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -64,8 +80,8 @@
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 pb-16 sm:pb-0">
 
     <!-- ================= PRELOADER ================= -->
-    <div id="preloader" class="fixed inset-0 z-[100] gradient-ctut flex flex-col items-center justify-center text-white transition-opacity duration-500">
-        <div class="flex items-center space-x-3 mb-6">
+    <div id="preloader" class="fixed inset-0 z-[100] gradient-ctut flex flex-col items-center justify-center text-white transition-opacity duration-300">
+        <div class="flex items-center space-x-3 mb-5">
             <div class="w-16 h-16 bg-white rounded-full overflow-hidden flex items-center justify-center shadow-2xl border-2 border-amber-400">
                 <img src="logoctut.png" alt="Logo CTUT" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <span class="hidden text-ctut-700 font-black text-sm">CTUT</span>
@@ -77,9 +93,9 @@
             </div>
         </div>
         <h2 class="text-lg sm:text-xl font-extrabold tracking-wide uppercase text-center px-4">CẨM NANG SINH VIÊN CTUT</h2>
-        <p class="text-xs text-blue-100 mt-1 mb-6">Đang tải dữ liệu học tập & tuyển sinh...</p>
-        <div class="w-64 sm:w-80 bg-white/20 rounded-full h-2.5 overflow-hidden shadow-inner border border-white/20">
-            <div id="preloader-bar" class="h-full progress-shimmer rounded-full transition-all duration-150" style="width: 0%;"></div>
+        <p class="text-xs text-blue-100 mt-1 mb-5">Đang khởi tạo dữ liệu học tập...</p>
+        <div class="w-60 bg-white/20 rounded-full h-2 overflow-hidden border border-white/20">
+            <div id="preloader-bar" class="h-full progress-shimmer rounded-full transition-all duration-100" style="width: 0%;"></div>
         </div>
         <span id="preloader-percent" class="text-xs font-bold text-amber-300 mt-2">0%</span>
     </div>
@@ -109,22 +125,22 @@
                         </div>
                     </div>
                     <div>
-                        <h1 class="font-extrabold text-sm sm:text-xl tracking-wide uppercase leading-tight">CẨM NANG SINH VIÊN CTUT</h1>
+                        <h1 class="font-extrabold text-sm sm:text-xl tracking-wide uppercase leading-tight" data-i18n="appTitle">CẨM NANG SINH VIÊN CTUT</h1>
                         <p class="text-[11px] sm:text-xs text-blue-100 flex flex-wrap items-center gap-1 mt-0.5">
-                            <span class="hidden md:inline">ĐH Kỹ thuật - Công nghệ Cần Thơ</span>
+                            <span class="hidden md:inline" data-i18n="uniName">ĐH Kỹ thuật - Công nghệ Cần Thơ</span>
                             <span class="bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-sm">NGUYEN TRUNG THANH (Thanhdev Hub)</span>
                         </p>
                     </div>
                 </div>
 
                 <nav class="hidden xl:flex items-center space-x-1">
-                    <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10 active-tab"><i class="fa-solid fa-house mr-1"></i><span id="lbl-nav-home">Trang chủ</span></button>
-                    <button onclick="switchTab('admissions')" id="nav-admissions" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-solid fa-user-graduate mr-1 text-sky-300"></i><span id="lbl-nav-adm">Tuyển sinh</span></button>
-                    <button onclick="switchTab('schedule')" id="nav-schedule" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-regular fa-clock mr-1"></i><span id="lbl-nav-sch">Giờ học</span></button>
-                    <button onclick="switchTab('calculator')" id="nav-calculator" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-solid fa-calculator mr-1"></i><span id="lbl-nav-calc">Bảng điểm & GPA</span></button>
-                    <button onclick="switchTab('tuition')" id="nav-tuition" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-solid fa-coins mr-1 text-amber-300"></i><span id="lbl-nav-tui">Học phí</span></button>
-                    <button onclick="switchTab('scholarship')" id="nav-scholarship" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-solid fa-award mr-1 text-emerald-300"></i><span id="lbl-nav-schol">Học bổng</span></button>
-                    <button onclick="switchTab('grading-scale')" id="nav-grading-scale" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-solid fa-table-list mr-1"></i><span id="lbl-nav-scale">Thang điểm</span></button>
+                    <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10 active-tab"><i class="fa-solid fa-house mr-1"></i><span data-i18n="navHome">Trang chủ</span></button>
+                    <button onclick="switchTab('admissions')" id="nav-admissions" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-solid fa-user-graduate mr-1 text-sky-300"></i><span data-i18n="navAdm">Tuyển sinh</span></button>
+                    <button onclick="switchTab('schedule')" id="nav-schedule" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-regular fa-clock mr-1"></i><span data-i18n="navSch">Giờ học</span></button>
+                    <button onclick="switchTab('calculator')" id="nav-calculator" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-solid fa-calculator mr-1"></i><span data-i18n="navCalc">Bảng điểm & GPA</span></button>
+                    <button onclick="switchTab('tuition')" id="nav-tuition" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-solid fa-coins mr-1 text-amber-300"></i><span data-i18n="navTui">Học phí</span></button>
+                    <button onclick="switchTab('scholarship')" id="nav-scholarship" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-solid fa-award mr-1 text-emerald-300"></i><span data-i18n="navSchol">Học bổng</span></button>
+                    <button onclick="switchTab('grading-scale')" id="nav-grading-scale" class="nav-btn px-3 py-2 rounded-xl font-medium text-xs transition hover:bg-white/10"><i class="fa-solid fa-table-list mr-1"></i><span data-i18n="navScale">Thang điểm</span></button>
                 </nav>
 
                 <div class="flex items-center space-x-2">
@@ -137,13 +153,13 @@
         </div>
 
         <div id="mobile-menu" class="hidden xl:hidden bg-ctut-800 dark:bg-slate-900 border-t border-ctut-600 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1.5 shadow-xl">
-            <button onclick="switchTab('home')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center"><i class="fa-solid fa-house w-6"></i>Trang chủ & Cổng thông tin</button>
-            <button onclick="switchTab('admissions')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center text-sky-300 font-bold"><i class="fa-solid fa-user-graduate w-6"></i>Thông tin Tuyển sinh (22 ngành)</button>
-            <button onclick="switchTab('schedule')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center"><i class="fa-regular fa-clock w-6"></i>Thời gian dạy học (HK2 2026-2027)</button>
-            <button onclick="switchTab('calculator')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center"><i class="fa-solid fa-calculator w-6"></i>Quản lý điểm & GPA</button>
-            <button onclick="switchTab('tuition')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center text-amber-300 font-bold"><i class="fa-solid fa-coins w-6"></i>Ước tính học phí CTUT</button>
-            <button onclick="switchTab('scholarship')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center text-emerald-300 font-bold"><i class="fa-solid fa-award w-6"></i>Điều kiện Học bổng (QĐ 591)</button>
-            <button onclick="switchTab('grading-scale')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center"><i class="fa-solid fa-table-list w-6"></i>Thang điểm CTUT</button>
+            <button onclick="switchTab('home')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center"><i class="fa-solid fa-house w-6"></i><span data-i18n="navHome">Trang chủ</span></button>
+            <button onclick="switchTab('admissions')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center text-sky-300 font-bold"><i class="fa-solid fa-user-graduate w-6"></i><span data-i18n="navAdm">Tuyển sinh</span></button>
+            <button onclick="switchTab('schedule')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center"><i class="fa-regular fa-clock w-6"></i><span data-i18n="navSch">Giờ học</span></button>
+            <button onclick="switchTab('calculator')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center"><i class="fa-solid fa-calculator w-6"></i><span data-i18n="navCalc">Bảng điểm & GPA</span></button>
+            <button onclick="switchTab('tuition')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center text-amber-300 font-bold"><i class="fa-solid fa-coins w-6"></i><span data-i18n="navTui">Học phí</span></button>
+            <button onclick="switchTab('scholarship')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center text-emerald-300 font-bold"><i class="fa-solid fa-award w-6"></i><span data-i18n="navSchol">Học bổng</span></button>
+            <button onclick="switchTab('grading-scale')" class="w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-white/10 flex items-center"><i class="fa-solid fa-table-list w-6"></i><span data-i18n="navScale">Thang điểm</span></button>
         </div>
     </header>
 
@@ -159,21 +175,21 @@
                         <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase">Phiên bản 2026 - 2027</span>
                         <span class="bg-white/15 text-white text-xs font-semibold px-3 py-1 rounded-full border border-white/20"><i class="fa-solid fa-handshake mr-1 text-amber-300"></i>CTUT × Thanhdev Hub</span>
                     </div>
-                    <h2 id="hero-title" class="text-2xl sm:text-4xl font-extrabold leading-tight">Chào mừng bạn đến với Cẩm Nang Sinh Viên CTUT</h2>
-                    <p id="hero-desc" class="text-blue-100 text-sm sm:text-base leading-relaxed">Hệ thống tiện ích toàn diện dành cho sinh viên và thí sinh Trường Đại học Kỹ thuật - Công nghệ Cần Thơ: tra cứu tuyển sinh 22 ngành đào tạo, giờ học mới nhất theo QĐ 839, quản lý bảng điểm & GPA, ước tính học phí và xét học bổng.</p>
+                    <h2 data-i18n="heroTitle" class="text-2xl sm:text-4xl font-extrabold leading-tight">Chào mừng bạn đến với Cẩm Nang Sinh Viên CTUT</h2>
+                    <p data-i18n="heroDesc" class="text-blue-100 text-sm sm:text-base leading-relaxed">Hệ thống tiện ích toàn diện dành cho sinh viên và thí sinh Trường Đại học Kỹ thuật - Công nghệ Cần Thơ: tra cứu tuyển sinh 22 ngành đào tạo, giờ học mới nhất theo QĐ 839, quản lý bảng điểm theo học kỳ, tính GPA mục tiêu, ước tính học phí và xét học bổng.</p>
                     <div class="pt-2 flex flex-wrap gap-3">
-                        <button onclick="switchTab('admissions')" class="bg-sky-400 hover:bg-sky-500 text-slate-950 font-bold px-5 py-3 rounded-xl shadow-lg transition flex items-center text-sm"><i class="fa-solid fa-user-graduate mr-2"></i><span id="btn-hero-adm">Xem ngành tuyển sinh</span></button>
-                        <button onclick="switchTab('calculator')" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-5 py-3 rounded-xl shadow-lg transition flex items-center text-sm"><i class="fa-solid fa-calculator mr-2"></i><span id="btn-hero-calc">Quản lý điểm & GPA</span></button>
-                        <button onclick="switchTab('schedule')" class="bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-3 rounded-xl shadow-lg transition flex items-center text-sm border border-white/25"><i class="fa-regular fa-clock mr-2"></i><span id="btn-hero-sch">Lịch giờ học mới</span></button>
+                        <button onclick="switchTab('admissions')" class="bg-sky-400 hover:bg-sky-500 text-slate-950 font-bold px-5 py-3 rounded-xl shadow-lg transition flex items-center text-sm"><i class="fa-solid fa-user-graduate mr-2"></i><span data-i18n="btnHeroAdm">Xem ngành tuyển sinh</span></button>
+                        <button onclick="switchTab('calculator')" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-5 py-3 rounded-xl shadow-lg transition flex items-center text-sm"><i class="fa-solid fa-calculator mr-2"></i><span data-i18n="btnHeroCalc">Quản lý điểm & GPA</span></button>
+                        <button onclick="switchTab('schedule')" class="bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-3 rounded-xl shadow-lg transition flex items-center text-sm border border-white/25"><i class="fa-regular fa-clock mr-2"></i><span data-i18n="btnHeroSch">Lịch giờ học mới</span></button>
                     </div>
                 </div>
             </div>
 
-            <!-- 6 Liên kết chính thức (đã bỏ Phòng Đào tạo) -->
+            <!-- Liên kết chính thức -->
             <div class="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-base font-extrabold text-slate-800 dark:text-white flex items-center"><i class="fa-solid fa-compass text-ctut-600 dark:text-amber-400 mr-2"></i><span id="eco-title">Truy Cập Nhanh Hệ Sinh Thái CTUT</span></h3>
-                    <span class="text-xs text-slate-400">Liên kết chính thức</span>
+                    <h3 class="text-base font-extrabold text-slate-800 dark:text-white flex items-center"><i class="fa-solid fa-compass text-ctut-600 dark:text-amber-400 mr-2"></i><span data-i18n="ecoTitle">Truy Cập Nhanh Hệ Sinh Thái CTUT</span></h3>
+                    <span class="text-xs text-slate-400" data-i18n="officialLinks">Liên kết chính thức</span>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                     <a href="https://ctuet.edu.vn/" target="_blank" rel="noopener" class="group p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-ctut-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition flex flex-col items-center text-center">
@@ -206,13 +222,13 @@
             <!-- Thông tin liên hệ Trường & Tác giả -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="lg:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
-                    <h3 class="text-base font-extrabold text-ctut-700 dark:text-amber-400 flex items-center border-b border-slate-100 dark:border-slate-800 pb-3"><i class="fa-solid fa-building-columns mr-2"></i>Trường Đại học Kỹ thuật - Công nghệ Cần Thơ</h3>
+                    <h3 class="text-base font-extrabold text-ctut-700 dark:text-amber-400 flex items-center border-b border-slate-100 dark:border-slate-800 pb-3"><i class="fa-solid fa-building-columns mr-2"></i><span data-i18n="uniFull">Trường Đại học Kỹ thuật - Công nghệ Cần Thơ</span></h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60"><p class="text-xs text-slate-400">Địa chỉ</p><p class="font-semibold">256 Nguyễn Văn Cừ - P. Cái Khế - TP Cần Thơ</p></div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60"><p class="text-xs text-slate-400" data-i18n="lblAddress">Địa chỉ</p><p class="font-semibold">256 Nguyễn Văn Cừ - P. Cái Khế - TP Cần Thơ</p></div>
                         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60"><p class="text-xs text-slate-400">Email</p><a href="mailto:pdt@ctuet.edu.vn" class="font-semibold text-ctut-600 dark:text-amber-300">pdt@ctuet.edu.vn</a></div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60"><p class="text-xs text-slate-400">Phòng Đào tạo</p><a href="tel:02923898167" class="font-bold">02923. 898 167</a></div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60"><p class="text-xs text-slate-400">Trung tâm Ngoại Ngữ</p><a href="tel:02923890698" class="font-bold">02923. 890 698</a></div>
-                        <div class="sm:col-span-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60"><p class="text-xs text-slate-400">TT Đào tạo, Bồi dưỡng & CGCN</p><a href="tel:02923890060" class="font-bold">02923. 890 060</a></div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60"><p class="text-xs text-slate-400" data-i18n="lblAcademic">Phòng Đào tạo</p><a href="tel:02923898167" class="font-bold">02923. 898 167</a></div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60"><p class="text-xs text-slate-400" data-i18n="lblLangCenter">Trung tâm Ngoại Ngữ</p><a href="tel:02923890698" class="font-bold">02923. 890 698</a></div>
+                        <div class="sm:col-span-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60"><p class="text-xs text-slate-400" data-i18n="lblTechCenter">TT Đào tạo, Bồi dưỡng & CGCN</p><a href="tel:02923890060" class="font-bold">02923. 890 060</a></div>
                     </div>
                 </div>
                 <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
@@ -223,7 +239,7 @@
                         </div>
                         <h4 class="font-extrabold text-base">NGUYEN TRUNG THANH</h4>
                         <p class="text-xs text-ctut-600 dark:text-amber-400 font-semibold">Thanhdev Hub</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">Ứng dụng web hỗ trợ sinh viên CTUT tra cứu nhanh lịch học, tuyển sinh, bảng điểm và học bổng.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed" data-i18n="authorDesc">Ứng dụng web hỗ trợ sinh viên CTUT tra cứu nhanh lịch học, tuyển sinh, bảng điểm theo học kỳ và học bổng.</p>
                     </div>
                 </div>
             </div>
@@ -234,16 +250,29 @@
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4 mb-5">
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-ctut-700 dark:text-amber-400"><i class="fa-solid fa-user-graduate mr-2"></i>Thông Tin Tuyển Sinh (22 Ngành)</h2>
-                        <p class="text-xs text-slate-500 mt-1">Tổng chỉ tiêu: <span id="total-quota" class="font-bold text-emerald-600">1.760</span> sinh viên.</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-ctut-700 dark:text-amber-400"><i class="fa-solid fa-user-graduate mr-2"></i><span data-i18n="admTitle">Thông Tin Tuyển Sinh (22 Ngành)</span></h2>
+                        <p class="text-xs text-slate-500 mt-1"><span data-i18n="totalQuotaLbl">Tổng chỉ tiêu:</span> <span id="total-quota" class="font-bold text-emerald-600">1.760</span> <span data-i18n="studentsLbl">sinh viên.</span></p>
                     </div>
-                    <a href="https://tuyensinh.ctuet.edu.vn/" target="_blank" class="bg-ctut-600 hover:bg-ctut-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">Cổng Tuyển sinh CTUT</a>
+                    <a href="https://tuyensinh.ctuet.edu.vn/" target="_blank" rel="noopener" class="bg-ctut-600 hover:bg-ctut-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl text-center">Cổng Tuyển sinh CTUT</a>
                 </div>
-                <div class="flex flex-col sm:flex-row gap-3 mb-5">
-                    <input type="text" id="major-search" oninput="filterMajors()" placeholder="Tìm tên ngành, mã ngành hoặc tổ hợp..." class="flex-grow px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                <div class="flex flex-col sm:flex-row gap-3 mb-3">
+                    <input type="text" id="major-search" oninput="filterMajors()" placeholder="Tìm tên ngành, mã ngành hoặc tổ hợp..." class="flex-grow px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none focus:border-ctut-500">
                     <select id="major-block-filter" onchange="filterMajors()" class="px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-medium">
                         <option value="ALL">Tất cả khối</option><option value="V">Khối V</option><option value="IV">Khối IV</option><option value="III">Khối III</option><option value="VII">Khối VII</option>
                     </select>
+                </div>
+                <!-- Lọc nhanh tổ hợp môn -->
+                <div class="flex flex-wrap items-center gap-1.5 mb-5">
+                    <span class="text-xs font-bold text-slate-400 mr-1"><i class="fa-solid fa-filter mr-1"></i>Tổ hợp nhanh:</span>
+                    <button onclick="selectCombo('')" data-combo="" class="combo-chip active px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">Tất cả</button>
+                    <button onclick="selectCombo('A00')" data-combo="A00" class="combo-chip px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">A00</button>
+                    <button onclick="selectCombo('A01')" data-combo="A01" class="combo-chip px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">A01</button>
+                    <button onclick="selectCombo('B00')" data-combo="B00" class="combo-chip px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">B00</button>
+                    <button onclick="selectCombo('C01')" data-combo="C01" class="combo-chip px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">C01</button>
+                    <button onclick="selectCombo('D01')" data-combo="D01" class="combo-chip px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">D01</button>
+                    <button onclick="selectCombo('X05')" data-combo="X05" class="combo-chip px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">X05</button>
+                    <button onclick="selectCombo('X06')" data-combo="X06" class="combo-chip px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">X06</button>
+                    <button onclick="selectCombo('X25')" data-combo="X25" class="combo-chip px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">X25</button>
                 </div>
                 <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -257,25 +286,32 @@
         <!-- TAB 3: GIỜ HỌC (QĐ 839) -->
         <section id="tab-schedule" class="tab-content hidden space-y-6">
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-ctut-700 dark:text-amber-400 mb-2"><i class="fa-regular fa-clock mr-2"></i>Phân Bố Thời Gian Dạy Học (QĐ 839/QĐ-ĐHKTCN)</h2>
-                <p class="text-xs text-slate-500 mb-4">Áp dụng từ Học kỳ 2 năm học 2026 - 2027.</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-ctut-700 dark:text-amber-400"><i class="fa-regular fa-clock mr-2"></i><span data-i18n="schTitle">Phân Bố Thời Gian Dạy Học (QĐ 839/QĐ-ĐHKTCN)</span></h2>
+                        <p class="text-xs text-slate-500 mt-1" data-i18n="schSub">Áp dụng từ Học kỳ 2 năm học 2026 - 2027.</p>
+                    </div>
+                    <div id="live-period-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300/50">
+                        <i class="fa-solid fa-circle text-[8px] mr-1.5 animate-pulse"></i><span id="live-period-text">Đang kiểm tra giờ hiện tại...</span>
+                    </div>
+                </div>
                 <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
                     <table class="w-full text-center border-collapse text-xs sm:text-sm">
-                        <thead><tr class="gradient-ctut text-white"><th class="py-3 px-3">Buổi</th><th class="py-3 px-3">Nhóm tiết</th><th class="py-3 px-3">Từ</th><th class="py-3 px-3">Đến</th></tr></thead>
-                        <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
-                            <tr><td rowspan="6" class="font-bold text-amber-600">Sáng</td><td class="py-2">Tiết 1 - 2</td><td>7 giờ 00</td><td>8 giờ 40</td></tr>
-                            <tr><td class="py-2">Tiết 1 - 3</td><td>7 giờ 00</td><td>9 giờ 30</td></tr>
-                            <tr><td class="py-2">Tiết 2 - 3</td><td>7 giờ 50</td><td>9 giờ 30</td></tr>
-                            <tr><td class="py-2">Tiết 3 - 4</td><td>8 giờ 55</td><td>10 giờ 35</td></tr>
-                            <tr><td class="py-2">Tiết 3 - 5</td><td>8 giờ 55</td><td>11 giờ 25</td></tr>
-                            <tr><td class="py-2">Tiết 4 - 5</td><td>9 giờ 45</td><td>11 giờ 25</td></tr>
-                            <tr><td rowspan="6" class="font-bold text-sky-600">Chiều</td><td class="py-2">Tiết 6 - 7</td><td>13 giờ 20</td><td>15 giờ 00</td></tr>
-                            <tr><td class="py-2">Tiết 6 - 8</td><td>13 giờ 20</td><td>15 giờ 50</td></tr>
-                            <tr><td class="py-2">Tiết 7 - 8</td><td>14 giờ 10</td><td>15 giờ 50</td></tr>
-                            <tr><td class="py-2">Tiết 8 - 9</td><td>15 giờ 15</td><td>16 giờ 55</td></tr>
-                            <tr><td class="py-2">Tiết 8 - 10</td><td>15 giờ 15</td><td>17 giờ 45</td></tr>
-                            <tr><td class="py-2">Tiết 9 - 10</td><td>16 giờ 05</td><td>17 giờ 45</td></tr>
-                            <tr><td class="font-bold text-indigo-600">Tối</td><td class="py-2">Tiết 11 - 13</td><td>18 giờ 20</td><td>20 giờ 50</td></tr>
+                        <thead><tr class="gradient-ctut text-white"><th class="py-3 px-3">Buổi</th><th class="py-3 px-3">Nhóm tiết</th><th class="py-3 px-3">Từ</th><th class="py-3 px-3">Đến</th><th class="py-3 px-3">Trạng thái</th></tr></thead>
+                        <tbody id="schedule-table-body" class="divide-y divide-slate-200 dark:divide-slate-700">
+                            <tr data-start="420" data-end="520"><td rowspan="6" class="font-bold text-amber-600 bg-slate-50/60 dark:bg-slate-800/40">Sáng</td><td class="py-2.5">Tiết 1 - 2</td><td>7 giờ 00</td><td>8 giờ 40</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="420" data-end="570"><td class="py-2.5">Tiết 1 - 3</td><td>7 giờ 00</td><td>9 giờ 30</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="470" data-end="570"><td class="py-2.5">Tiết 2 - 3</td><td>7 giờ 50</td><td>9 giờ 30</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="535" data-end="635"><td class="py-2.5">Tiết 3 - 4</td><td>8 giờ 55</td><td>10 giờ 35</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="535" data-end="685"><td class="py-2.5">Tiết 3 - 5</td><td>8 giờ 55</td><td>11 giờ 25</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="585" data-end="685"><td class="py-2.5">Tiết 4 - 5</td><td>9 giờ 45</td><td>11 giờ 25</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="800" data-end="900"><td rowspan="6" class="font-bold text-sky-600 bg-slate-50/60 dark:bg-slate-800/40">Chiều</td><td class="py-2.5">Tiết 6 - 7</td><td>13 giờ 20</td><td>15 giờ 00</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="800" data-end="950"><td class="py-2.5">Tiết 6 - 8</td><td>13 giờ 20</td><td>15 giờ 50</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="850" data-end="950"><td class="py-2.5">Tiết 7 - 8</td><td>14 giờ 10</td><td>15 giờ 50</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="915" data-end="1015"><td class="py-2.5">Tiết 8 - 9</td><td>15 giờ 15</td><td>16 giờ 55</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="915" data-end="1065"><td class="py-2.5">Tiết 8 - 10</td><td>15 giờ 15</td><td>17 giờ 45</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="965" data-end="1065"><td class="py-2.5">Tiết 9 - 10</td><td>16 giờ 05</td><td>17 giờ 45</td><td class="period-status text-[11px]"></td></tr>
+                            <tr data-start="1100" data-end="1250"><td class="font-bold text-indigo-600 bg-slate-50/60 dark:bg-slate-800/40">Tối</td><td class="py-2.5">Tiết 11 - 13</td><td>18 giờ 20</td><td>20 giờ 50</td><td class="period-status text-[11px]"></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -283,39 +319,76 @@
             </div>
         </section>
 
-        <!-- TAB 4: BẢNG ĐIỂM & GPA -->
+        <!-- TAB 4: BẢNG ĐIỂM & GPA (THEO HỌC KỲ + CẢI THIỆN + WHAT-IF + JSON) -->
         <section id="tab-calculator" class="tab-content hidden space-y-6">
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
                 <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4 mb-5">
-                    <h2 class="text-xl font-extrabold text-ctut-700 dark:text-amber-400"><i class="fa-solid fa-calculator mr-2"></i>Quản Lý Bảng Điểm & GPA</h2>
-                    <div class="flex gap-2">
-                        <button onclick="addCourseRow()" class="bg-ctut-600 text-white text-xs font-bold px-3 py-2 rounded-xl">+ Thêm môn</button>
-                        <button onclick="exportToExcel()" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">Xuất Excel</button>
-                        <button onclick="clearCourses()" class="bg-rose-100 text-rose-600 text-xs font-bold px-3 py-2 rounded-xl">Xóa hết</button>
+                    <div>
+                        <h2 class="text-xl font-extrabold text-ctut-700 dark:text-amber-400"><i class="fa-solid fa-calculator mr-2"></i><span data-i18n="calcTitle">Quản Lý Bảng Điểm & GPA</span></h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Hỗ trợ chia theo học kỳ, đánh dấu môn học lại/cải thiện (tự bỏ qua khi tính tích lũy).</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="addCourseRow()" class="bg-ctut-600 hover:bg-ctut-700 text-white text-xs font-bold px-3 py-2 rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Thêm môn</button>
+                        <button onclick="exportToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl"><i class="fa-solid fa-file-excel mr-1"></i>Excel</button>
+                        <button onclick="exportJSON()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3 py-2 rounded-xl"><i class="fa-solid fa-download mr-1"></i>Sao lưu JSON</button>
+                        <button onclick="document.getElementById('import-json-input').click()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-2 rounded-xl"><i class="fa-solid fa-upload mr-1"></i>Nhập JSON</button>
+                        <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)">
+                        <button onclick="clearCourses()" class="bg-rose-100 hover:bg-rose-200 text-rose-600 text-xs font-bold px-3 py-2 rounded-xl">Xóa hết</button>
                     </div>
                 </div>
+
+                <!-- Chọn lọc Học kỳ -->
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <span class="text-xs font-bold text-slate-500">Học kỳ:</span>
+                    <select id="semester-filter" onchange="renderCourses()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                        <option value="ALL">Tất cả học kỳ (Tích lũy)</option>
+                        <option value="HK1">Học kỳ 1</option>
+                        <option value="HK2">Học kỳ 2</option>
+                        <option value="HK3">Học kỳ 3</option>
+                        <option value="HK4">Học kỳ 4</option>
+                        <option value="HK5">Học kỳ 5</option>
+                        <option value="HK6">Học kỳ 6</option>
+                        <option value="HK7">Học kỳ 7</option>
+                        <option value="HK8">Học kỳ 8</option>
+                    </select>
+                    <span id="sem-gpa-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-ctut-700 dark:text-blue-300"></span>
+                </div>
+
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
-                    <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/20"><p class="text-[11px] font-semibold">GPA Hệ 4</p><p id="gpa-4" class="text-2xl font-black">0.00</p></div>
+                    <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/20"><p class="text-[11px] font-semibold">GPA Hệ 4 (Tích lũy)</p><p id="gpa-4" class="text-2xl font-black">0.00</p></div>
                     <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-900/20"><p class="text-[11px] font-semibold">GPA Hệ 10</p><p id="gpa-10" class="text-2xl font-black">0.00</p></div>
                     <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20"><p class="text-[11px] font-semibold">Tổng Tín Chỉ</p><p id="total-credits" class="text-2xl font-black">0</p></div>
                     <div class="p-4 rounded-xl bg-purple-50 dark:bg-purple-900/20"><p class="text-[11px] font-semibold">Xếp Loại</p><p id="gpa-rank" class="text-lg font-extrabold mt-1">Chưa có</p></div>
                 </div>
+
                 <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
                     <table class="w-full text-left text-xs sm:text-sm">
-                        <thead><tr class="bg-slate-100 dark:bg-slate-800"><th class="py-2.5 px-3">Học phần</th><th class="py-2.5 px-3 text-center">TC</th><th class="py-2.5 px-3 text-center">Hệ 10</th><th class="py-2.5 px-3 text-center">Chữ</th><th class="py-2.5 px-3 text-center">Hệ 4</th><th class="py-2.5 px-3 text-center">Xóa</th></tr></thead>
+                        <thead><tr class="bg-slate-100 dark:bg-slate-800"><th class="py-2.5 px-3">HK</th><th class="py-2.5 px-3 min-w-[160px]">Học phần</th><th class="py-2.5 px-3 text-center">TC</th><th class="py-2.5 px-3 text-center">Hệ 10</th><th class="py-2.5 px-3 text-center">Chữ</th><th class="py-2.5 px-3 text-center">Hệ 4</th><th class="py-2.5 px-3 text-center" title="Tích chọn nếu đây là điểm cũ đã học cải thiện/học lại">Bỏ qua</th><th class="py-2.5 px-3 text-center">Xóa</th></tr></thead>
                         <tbody id="courses-body" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
                     </table>
                 </div>
+            </div>
+
+            <!-- CÔNG CỤ TÍNH ĐIỂM MỤC TIÊU (WHAT-IF) -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+                <h3 class="text-base sm:text-lg font-extrabold text-ctut-700 dark:text-amber-400 mb-3"><i class="fa-solid fa-bullseye mr-2"></i>Tính Điểm Mục Tiêu (What-If / Target GPA)</h3>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                    <div><label class="text-xs font-bold">TC tích lũy hiện tại</label><input type="number" id="wi-curr-tc" min="0" value="60" oninput="calcTargetGPA()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm"></div>
+                    <div><label class="text-xs font-bold">GPA hiện tại (Hệ 4)</label><input type="number" id="wi-curr-gpa" min="0" max="4" step="0.01" value="2.95" oninput="calcTargetGPA()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm"></div>
+                    <div><label class="text-xs font-bold">TC kỳ sắp tới</label><input type="number" id="wi-next-tc" min="1" value="15" oninput="calcTargetGPA()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm"></div>
+                    <div><label class="text-xs font-bold">GPA mục tiêu (Hệ 4)</label><input type="number" id="wi-target-gpa" min="0" max="4" step="0.01" value="3.20" oninput="calcTargetGPA()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm"></div>
+                </div>
+                <div id="wi-result" class="p-4 rounded-xl bg-sky-50 dark:bg-sky-900/20 text-sky-800 dark:text-sky-200 text-sm font-semibold"></div>
             </div>
         </section>
 
         <!-- TAB 5: HỌC PHÍ -->
         <section id="tab-tuition" class="tab-content hidden">
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 max-w-2xl mx-auto">
-                <h2 class="text-xl font-extrabold text-ctut-700 dark:text-amber-400 mb-4"><i class="fa-solid fa-coins mr-2"></i>Ước Tính Học Phí Tín Chỉ</h2>
+                <h2 class="text-xl font-extrabold text-ctut-700 dark:text-amber-400 mb-4"><i class="fa-solid fa-coins mr-2"></i><span data-i18n="tuiTitle">Ước Tính Học Phí Tín Chỉ</span></h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-                    <div><label class="text-xs font-bold">Số tín chỉ</label><input type="number" id="tuition-credits" value="15" oninput="calcTuition()" class="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold"></div>
-                    <div><label class="text-xs font-bold">Đơn giá / TC (VNĐ)</label><input type="number" id="tuition-rate" value="480000" step="10000" oninput="calcTuition()" class="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold"></div>
+                    <div><label class="text-xs font-bold">Số tín chỉ</label><input type="number" id="tuition-credits" min="0" max="40" value="15" oninput="calcTuition()" class="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold"></div>
+                    <div><label class="text-xs font-bold">Đơn giá / TC (VNĐ)</label><input type="number" id="tuition-rate" min="0" value="480000" step="10000" oninput="calcTuition()" class="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold"></div>
                 </div>
                 <div class="p-5 rounded-2xl gradient-ctut text-white text-center"><p class="text-xs uppercase text-blue-100">Học phí dự kiến</p><p id="tuition-result" class="text-3xl font-black text-amber-300 mt-1">7.200.000 VNĐ</p></div>
             </div>
@@ -324,10 +397,10 @@
         <!-- TAB 6: HỌC BỔNG -->
         <section id="tab-scholarship" class="tab-content hidden">
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 max-w-2xl mx-auto space-y-4">
-                <h2 class="text-xl font-extrabold text-ctut-700 dark:text-amber-400"><i class="fa-solid fa-award mr-2"></i>Kiểm Tra Học Bổng (QĐ 591)</h2>
+                <h2 class="text-xl font-extrabold text-ctut-700 dark:text-amber-400"><i class="fa-solid fa-award mr-2"></i><span data-i18n="scholTitle">Kiểm Tra Học Bổng (QĐ 591)</span></h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div><label class="text-xs font-bold">GPA học kỳ (Hệ 4)</label><input type="number" id="schol-gpa" step="0.01" value="3.20" oninput="checkScholarship()" class="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold"></div>
-                    <div><label class="text-xs font-bold">Điểm rèn luyện</label><input type="number" id="schol-drl" value="80" oninput="checkScholarship()" class="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold"></div>
+                    <div><label class="text-xs font-bold">GPA học kỳ (Hệ 4)</label><input type="number" id="schol-gpa" min="0" max="4" step="0.01" value="3.20" oninput="checkScholarship()" class="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold"></div>
+                    <div><label class="text-xs font-bold">Điểm rèn luyện</label><input type="number" id="schol-drl" min="0" max="100" value="80" oninput="checkScholarship()" class="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold"></div>
                 </div>
                 <div id="schol-result" class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 font-bold text-sm">Đủ điều kiện xét học bổng loại Giỏi!</div>
             </div>
@@ -336,7 +409,7 @@
         <!-- TAB 7: THANG ĐIỂM -->
         <section id="tab-grading-scale" class="tab-content hidden">
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 max-w-3xl mx-auto">
-                <h2 class="text-xl font-extrabold text-ctut-700 dark:text-amber-400 mb-4"><i class="fa-solid fa-table-list mr-2"></i>Thang Điểm Quy Đổi CTUT</h2>
+                <h2 class="text-xl font-extrabold text-ctut-700 dark:text-amber-400 mb-4"><i class="fa-solid fa-table-list mr-2"></i><span data-i18n="scaleTitle">Thang Điểm Quy Đổi CTUT</span></h2>
                 <table class="w-full text-center border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
                     <thead><tr class="gradient-ctut text-white"><th class="py-3">Hệ 10</th><th>Chữ</th><th>Hệ 4</th><th>Xếp loại</th></tr></thead>
                     <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
@@ -358,7 +431,7 @@
     <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
         <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-slate-500 dark:text-slate-400 flex flex-col md:flex-row justify-between gap-3">
             <div>
-                <p class="font-extrabold text-ctut-700 dark:text-amber-400 text-sm">Trường Đại học Kỹ thuật - Công nghệ Cần Thơ</p>
+                <p class="font-extrabold text-ctut-700 dark:text-amber-400 text-sm" data-i18n="uniFull">Trường Đại học Kỹ thuật - Công nghệ Cần Thơ</p>
                 <p>256 Nguyễn Văn Cừ - P. Cái Khế - TP Cần Thơ | Email: pdt@ctuet.edu.vn</p>
                 <p>Phòng Đào tạo: 02923. 898 167 | TT Ngoại Ngữ: 02923. 890 698 | TT Đào tạo, Bồi dưỡng & CGCN: 02923. 890 060</p>
             </div>
@@ -366,28 +439,27 @@
         </div>
     </footer>
 
-    <!-- ================= MENU TIỆN ÍCH NỔI (GÓC DƯỚI PHẢI) ================= -->
+    <!-- ================= MENU TIỆN ÍCH NỔI ================= -->
     <div class="fixed bottom-5 right-5 z-[80] flex flex-col items-end gap-2.5">
         <div id="utility-menu" class="hidden w-72 max-w-[calc(100vw-32px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3 shadow-2xl space-y-1 text-sm">
             <div class="flex items-center justify-between px-2 pb-2 border-b border-slate-100 dark:border-slate-800 font-extrabold text-ctut-700 dark:text-amber-400 text-xs uppercase">
-                <span id="m-header">Menu Tiện Ích</span>
+                <span data-i18n="mHeader">Menu Tiện Ích</span>
                 <button onclick="toggleUtilityMenu()" class="w-6 h-6 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-times"></i></button>
             </div>
-            <!-- Ngôn ngữ VI / EN -->
             <div class="flex gap-2 py-1.5 px-1">
                 <button id="pill-vi" onclick="setLanguage('vi')" class="flex-1 py-1.5 rounded-xl text-xs font-bold bg-ctut-600 text-white">🇻🇳 Tiếng Việt</button>
                 <button id="pill-en" onclick="setLanguage('en')" class="flex-1 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">🇺🇸 English</button>
             </div>
-            <button onclick="addToHomeScreen()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-mobile-screen-button w-4 text-emerald-500"></i><span id="m-shortcut">Tạo lối tắt màn hình chính</span></button>
-            <button onclick="copyPageURL()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-link w-4 text-blue-500"></i><span id="m-copy">Sao chép địa chỉ liên kết</span></button>
-            <button onclick="openInPageSearch()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-magnifying-glass w-4 text-amber-500"></i><span id="m-find">Tìm trong trang</span></button>
-            <button onclick="openTranslateModal()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-language w-4 text-purple-500"></i><span id="m-translate">Dịch trang web</span></button>
-            <button onclick="openModal('controlModal'); toggleUtilityMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-shield-halved w-4 text-rose-500"></i><span id="m-control">Kiểm soát trang web</span></button>
+            <button onclick="addToHomeScreen()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-mobile-screen-button w-4 text-emerald-500"></i><span data-i18n="mShortcut">Tạo lối tắt màn hình chính</span></button>
+            <button onclick="copyPageURL()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-link w-4 text-blue-500"></i><span data-i18n="mCopy">Sao chép địa chỉ liên kết</span></button>
+            <button onclick="openInPageSearch()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-magnifying-glass w-4 text-amber-500"></i><span data-i18n="mFind">Tìm trong trang</span></button>
+            <button onclick="openTranslateModal()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-language w-4 text-purple-500"></i><span data-i18n="mTranslate">Dịch trang web</span></button>
+            <button onclick="openModal('controlModal'); toggleUtilityMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-shield-halved w-4 text-rose-500"></i><span data-i18n="mControl">Kiểm soát trang web</span></button>
             <div class="border-t border-slate-100 dark:border-slate-800 my-1"></div>
-            <button onclick="shareCurrentPage()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-share-nodes w-4 text-sky-500"></i><span id="m-share">Chia sẻ trang</span></button>
-            <button onclick="window.scrollTo({top:0,behavior:'smooth'}); toggleUtilityMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-arrow-up w-4 text-slate-500"></i><span id="m-top">Lên đầu trang</span></button>
+            <button onclick="shareCurrentPage()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-share-nodes w-4 text-sky-500"></i><span data-i18n="mShare">Chia sẻ trang</span></button>
+            <button onclick="window.scrollTo({top:0,behavior:'smooth'}); toggleUtilityMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 font-medium text-xs"><i class="fa-solid fa-arrow-up w-4 text-slate-500"></i><span data-i18n="mTop">Lên đầu trang</span></button>
         </div>
-        <button onclick="toggleUtilityMenu()" title="Menu tiện ích" class="w-13 h-13 w-[52px] h-[52px] rounded-full gradient-ctut text-white border-2 border-amber-400 shadow-2xl flex items-center justify-center text-xl hover:scale-105 transition">
+        <button onclick="toggleUtilityMenu()" title="Menu tiện ích" class="w-[52px] h-[52px] rounded-full gradient-ctut text-white border-2 border-amber-400 shadow-2xl flex items-center justify-center text-xl hover:scale-105 transition">
             <i class="fa-solid fa-ellipsis-vertical"></i>
         </button>
     </div>
@@ -412,65 +484,126 @@
         </div>
     </div>
 
-    <!-- TOAST -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-900 px-5 py-2.5 rounded-full text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300"></div>
 
     <script>
-        /* PRELOADER */
+        /* ================= HELPERS AN TOÀN ================= */
+        function safeGetStorage(key, fallback = null) {
+            try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+        }
+        function safeSetStorage(key, val) {
+            try { localStorage.setItem(key, val); } catch {}
+        }
+        function escapeHTML(str) {
+            return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+        }
+        function clamp(val, min, max) {
+            const n = Number(val);
+            if (!Number.isFinite(n)) return min;
+            return Math.min(max, Math.max(min, n));
+        }
+
+        /* ================= PRELOADER (CHỈ CHẠY 1 LẦN / PHIÊN) ================= */
         window.addEventListener('DOMContentLoaded', () => {
-            const bar = document.getElementById('preloader-bar'), pct = document.getElementById('preloader-percent'), pre = document.getElementById('preloader');
-            let p = 0;
-            const t = setInterval(() => {
-                p += Math.floor(Math.random() * 18) + 12;
-                if (p >= 100) {
-                    clearInterval(t); bar.style.width = '100%'; pct.textContent = '100%';
-                    setTimeout(() => { pre.style.opacity = '0'; setTimeout(() => pre.style.display = 'none', 450); }, 180);
-                } else { bar.style.width = p + '%'; pct.textContent = p + '%'; }
-            }, 60);
-            if (localStorage.getItem('ctut-theme') === 'dark') {
+            const pre = document.getElementById('preloader');
+            let seen = false;
+            try { seen = sessionStorage.getItem('ctut-preloaded') === '1'; } catch {}
+            if (seen) {
+                pre.style.display = 'none';
+            } else {
+                const bar = document.getElementById('preloader-bar'), pct = document.getElementById('preloader-percent');
+                let p = 0;
+                const t = setInterval(() => {
+                    p += 25;
+                    if (p >= 100) {
+                        clearInterval(t); bar.style.width = '100%'; pct.textContent = '100%';
+                        try { sessionStorage.setItem('ctut-preloaded', '1'); } catch {}
+                        setTimeout(() => { pre.style.opacity = '0'; setTimeout(() => { pre.style.display = 'none'; }, 300); }, 100);
+                    } else { bar.style.width = p + '%'; pct.textContent = p + '%'; }
+                }, 40);
+            }
+
+            if (safeGetStorage('ctut-theme') === 'dark') {
                 document.documentElement.classList.add('dark');
                 document.getElementById('dark-mode-icon').className = 'fa-solid fa-sun text-base';
             }
-            renderMajors(majorsData); loadCourses(); calcTuition(); checkScholarship();
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            }
+
+            renderMajors(majorsData);
+            loadCourses();
+            calcTuition();
+            checkScholarship();
+            calcTargetGPA();
+            highlightCurrentPeriod();
+            setInterval(highlightCurrentPeriod, 30000);
         });
 
+        /* ================= NAVIGATION & THEME ================= */
         function switchTab(id) {
             document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden'));
             document.getElementById('tab-' + id)?.classList.remove('hidden');
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-tab'));
             document.getElementById('nav-' + id)?.classList.add('active-tab');
             document.getElementById('mobile-menu').classList.add('hidden');
+            if (id === 'schedule') highlightCurrentPeriod();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
         function toggleDarkMode() {
             const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('ctut-theme', isDark ? 'dark' : 'light');
+            safeSetStorage('ctut-theme', isDark ? 'dark' : 'light');
             document.getElementById('dark-mode-icon').className = isDark ? 'fa-solid fa-sun text-base' : 'fa-solid fa-moon text-base';
         }
         function openModal(id) { const e = document.getElementById(id); e.classList.remove('hidden'); e.classList.add('flex'); }
         function closeModal(id) { const e = document.getElementById(id); e.classList.add('hidden'); e.classList.remove('flex'); }
         let toastT;
-        function showToast(msg, ms = 2500) {
+        function showToast(msg, ms = 2600) {
             const el = document.getElementById('toast'); el.textContent = msg;
             el.classList.remove('opacity-0', 'pointer-events-none');
             clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), ms);
         }
 
-        /* MENU TIỆN ÍCH */
+        /* ================= HIGHLIGHT TIẾT HỌC HIỆN TẠI ================= */
+        function highlightCurrentPeriod() {
+            const now = new Date();
+            const mins = now.getHours() * 60 + now.getMinutes();
+            const rows = document.querySelectorAll('#schedule-table-body tr[data-start]');
+            let matched = [];
+            rows.forEach(tr => {
+                tr.classList.remove('active-period-row');
+                const stCell = tr.querySelector('.period-status');
+                const start = Number(tr.dataset.start), end = Number(tr.dataset.end);
+                if (mins >= start && mins <= end) {
+                    tr.classList.add('active-period-row');
+                    if (stCell) stCell.innerHTML = '<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white font-bold">Đang học</span>';
+                    matched.push(tr.querySelector('td:nth-child(2)')?.textContent || tr.querySelector('td:first-child')?.textContent);
+                } else {
+                    if (stCell) stCell.innerHTML = mins < start ? '<span class="text-slate-400">Sắp tới</span>' : '<span class="text-slate-400 opacity-60">Đã qua</span>';
+                }
+            });
+            const badgeText = document.getElementById('live-period-text');
+            if (badgeText) {
+                badgeText.textContent = matched.length
+                    ? `Đang diễn ra (${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}): ${matched.join(', ')}`
+                    : `Hiện tại (${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}): Ngoài giờ học`;
+            }
+        }
+
+        /* ================= MENU TIỆN ÍCH & TÌM TRONG TRANG ================= */
         let deferredPrompt = null;
         window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
         function toggleUtilityMenu() { document.getElementById('utility-menu').classList.toggle('hidden'); }
         async function addToHomeScreen() {
             toggleUtilityMenu();
             if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
-            else showToast(/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iOS: Nhấn Chia sẻ → "Thêm vào MH chính"' : 'Mở menu trình duyệt (⋮) → "Thêm vào màn hình chính"', 3800);
+            else showToast(/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iOS: Nhấn Chia sẻ → "Thêm vào MH chính"' : 'Mở menu trình duyệt (⋮) → "Cài đặt / Thêm vào MH chính"', 3800);
         }
-        function copyPageURL() { navigator.clipboard.writeText(location.href); toggleUtilityMenu(); showToast('Đã sao chép địa chỉ liên kết!'); }
+        function copyPageURL() { navigator.clipboard?.writeText(location.href); toggleUtilityMenu(); showToast('Đã sao chép địa chỉ liên kết!'); }
         function shareCurrentPage() { toggleUtilityMenu(); if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(() => {}); else copyPageURL(); }
         function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
 
-        /* TÌM TRONG TRANG */
         function openInPageSearch() { toggleUtilityMenu(); const b = document.getElementById('inpage-search-bar'); b.classList.remove('hidden'); b.classList.add('flex'); document.getElementById('inpage-search-input').focus(); }
         function closeInPageSearch() { const b = document.getElementById('inpage-search-bar'); b.classList.add('hidden'); b.classList.remove('flex'); document.getElementById('inpage-search-input').value = ''; clearHighlights(); document.getElementById('search-count').textContent = '0'; }
         function clearHighlights() { document.querySelectorAll('mark.ctut-highlight').forEach(m => m.replaceWith(document.createTextNode(m.textContent))); document.getElementById('main-content').normalize(); }
@@ -489,7 +622,49 @@
             document.getElementById('search-count').textContent = String(cnt);
         }
 
-        /* DỊCH TRANG */
+        /* ================= ĐA NGÔN NGỮ (i18n) ================= */
+        const i18nData = {
+            vi: {
+                appTitle: 'CẨM NANG SINH VIÊN CTUT', uniName: 'ĐH Kỹ thuật - Công nghệ Cần Thơ', uniFull: 'Trường Đại học Kỹ thuật - Công nghệ Cần Thơ',
+                navHome: 'Trang chủ', navAdm: 'Tuyển sinh', navSch: 'Giờ học', navCalc: 'Bảng điểm & GPA', navTui: 'Học phí', navSchol: 'Học bổng', navScale: 'Thang điểm',
+                heroTitle: 'Chào mừng bạn đến với Cẩm Nang Sinh Viên CTUT',
+                heroDesc: 'Hệ thống tiện ích toàn diện dành cho sinh viên và thí sinh Trường Đại học Kỹ thuật - Công nghệ Cần Thơ: tra cứu tuyển sinh 22 ngành đào tạo, giờ học mới nhất theo QĐ 839, quản lý bảng điểm theo học kỳ, tính GPA mục tiêu, ước tính học phí và xét học bổng.',
+                btnHeroAdm: 'Xem ngành tuyển sinh', btnHeroCalc: 'Quản lý điểm & GPA', btnHeroSch: 'Lịch giờ học mới',
+                ecoTitle: 'Truy Cập Nhanh Hệ Sinh Thái CTUT', officialLinks: 'Liên kết chính thức',
+                lblAddress: 'Địa chỉ', lblAcademic: 'Phòng Đào tạo', lblLangCenter: 'Trung tâm Ngoại Ngữ', lblTechCenter: 'TT Đào tạo, Bồi dưỡng & CGCN',
+                authorDesc: 'Ứng dụng web hỗ trợ sinh viên CTUT tra cứu nhanh lịch học, tuyển sinh, bảng điểm theo học kỳ và học bổng.',
+                admTitle: 'Thông Tin Tuyển Sinh (22 Ngành)', totalQuotaLbl: 'Tổng chỉ tiêu:', studentsLbl: 'sinh viên.',
+                schTitle: 'Phân Bố Thời Gian Dạy Học (QĐ 839/QĐ-ĐHKTCN)', schSub: 'Áp dụng từ Học kỳ 2 năm học 2026 - 2027.',
+                calcTitle: 'Quản Lý Bảng Điểm & GPA', tuiTitle: 'Ước Tính Học Phí Tín Chỉ', scholTitle: 'Kiểm Tra Học Bổng (QĐ 591)', scaleTitle: 'Thang Điểm Quy Đổi CTUT',
+                mHeader: 'Menu Tiện Ích', mShortcut: 'Tạo lối tắt màn hình chính', mCopy: 'Sao chép địa chỉ liên kết', mFind: 'Tìm trong trang', mTranslate: 'Dịch trang web', mControl: 'Kiểm soát trang web', mShare: 'Chia sẻ trang', mTop: 'Lên đầu trang'
+            },
+            en: {
+                appTitle: 'CTUT STUDENT HANDBOOK', uniName: 'Can Tho University of Technology', uniFull: 'Can Tho University of Technology',
+                navHome: 'Home', navAdm: 'Admissions', navSch: 'Schedule', navCalc: 'Grades & GPA', navTui: 'Tuition', navSchol: 'Scholarship', navScale: 'Grading Scale',
+                heroTitle: 'Welcome to CTUT Student Handbook',
+                heroDesc: 'All-in-one utility web app for Can Tho University of Technology students: 22 admission majors, latest class schedule (Decision 839), semester-based GPA manager, target GPA calculator, tuition estimator, and scholarship checker.',
+                btnHeroAdm: 'Explore Majors', btnHeroCalc: 'Grades & GPA', btnHeroSch: 'Class Schedule',
+                ecoTitle: 'CTUT Official Ecosystem', officialLinks: 'Official Links',
+                lblAddress: 'Address', lblAcademic: 'Academic Affairs', lblLangCenter: 'Foreign Language Center', lblTechCenter: 'Training & Tech Transfer Center',
+                authorDesc: 'A web utility helping CTUT students check class schedules, admissions, semester GPA, and scholarships.',
+                admTitle: 'Admissions Info (22 Majors)', totalQuotaLbl: 'Total Quota:', studentsLbl: 'students.',
+                schTitle: 'Class Time Schedule (Decision 839)', schSub: 'Effective from Semester 2, 2026 - 2027.',
+                calcTitle: 'Transcript & GPA Manager', tuiTitle: 'Credit Tuition Estimator', scholTitle: 'Scholarship Eligibility (Dec 591)', scaleTitle: 'CTUT Grading Scale',
+                mHeader: 'Utility Menu', mShortcut: 'Add to Home Screen', mCopy: 'Copy page link', mFind: 'Find in page', mTranslate: 'Translate page', mControl: 'Site controls', mShare: 'Share page', mTop: 'Back to top'
+            }
+        };
+        function setLanguage(l) {
+            const d = i18nData[l] || i18nData.vi;
+            document.documentElement.lang = l;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.dataset.i18n;
+                if (d[k]) el.textContent = d[k];
+            });
+            const isVi = l === 'vi';
+            document.getElementById('pill-vi').className = isVi ? 'flex-1 py-1.5 rounded-xl text-xs font-bold bg-ctut-600 text-white' : 'flex-1 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800';
+            document.getElementById('pill-en').className = !isVi ? 'flex-1 py-1.5 rounded-xl text-xs font-bold bg-ctut-600 text-white' : 'flex-1 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800';
+            showToast(isVi ? 'Đã chuyển sang Tiếng Việt' : 'Switched to English');
+        }
         let trLoaded = false;
         function openTranslateModal() {
             toggleUtilityMenu(); openModal('translateModal');
@@ -499,30 +674,8 @@
                 const s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; document.body.appendChild(s);
             }
         }
-        function setLanguage(l) {
-            const isVi = l === 'vi';
-            document.getElementById('pill-vi').className = isVi ? 'flex-1 py-1.5 rounded-xl text-xs font-bold bg-ctut-600 text-white' : 'flex-1 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800';
-            document.getElementById('pill-en').className = !isVi ? 'flex-1 py-1.5 rounded-xl text-xs font-bold bg-ctut-600 text-white' : 'flex-1 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800';
-            document.getElementById('lbl-nav-home').textContent = isVi ? 'Trang chủ' : 'Home';
-            document.getElementById('lbl-nav-adm').textContent = isVi ? 'Tuyển sinh' : 'Admissions';
-            document.getElementById('lbl-nav-sch').textContent = isVi ? 'Giờ học' : 'Schedule';
-            document.getElementById('lbl-nav-calc').textContent = isVi ? 'Bảng điểm & GPA' : 'Grades & GPA';
-            document.getElementById('lbl-nav-tui').textContent = isVi ? 'Học phí' : 'Tuition';
-            document.getElementById('lbl-nav-schol').textContent = isVi ? 'Học bổng' : 'Scholarship';
-            document.getElementById('lbl-nav-scale').textContent = isVi ? 'Thang điểm' : 'Grading Scale';
-            document.getElementById('hero-title').textContent = isVi ? 'Chào mừng bạn đến với Cẩm Nang Sinh Viên CTUT' : 'Welcome to CTUT Student Handbook';
-            document.getElementById('hero-desc').textContent = isVi ? 'Hệ thống tiện ích toàn diện dành cho sinh viên và thí sinh Trường Đại học Kỹ thuật - Công nghệ Cần Thơ: tra cứu tuyển sinh 22 ngành đào tạo, giờ học mới nhất theo QĐ 839, quản lý bảng điểm & GPA, ước tính học phí và xét học bổng.' : 'All-in-one utility web app for Can Tho University of Technology students: 22 admission majors, latest class schedule (Decision 839), GPA manager, tuition estimator, and scholarship checker.';
-            document.getElementById('m-shortcut').textContent = isVi ? 'Tạo lối tắt màn hình chính' : 'Add to Home Screen';
-            document.getElementById('m-copy').textContent = isVi ? 'Sao chép địa chỉ liên kết' : 'Copy page link';
-            document.getElementById('m-find').textContent = isVi ? 'Tìm trong trang' : 'Find in page';
-            document.getElementById('m-translate').textContent = isVi ? 'Dịch trang web' : 'Translate page';
-            document.getElementById('m-control').textContent = isVi ? 'Kiểm soát trang web' : 'Site controls';
-            document.getElementById('m-share').textContent = isVi ? 'Chia sẻ trang' : 'Share page';
-            document.getElementById('m-top').textContent = isVi ? 'Lên đầu trang' : 'Back to top';
-            showToast(isVi ? 'Đã chuyển sang Tiếng Việt' : 'Switched to English');
-        }
 
-        /* TUYỂN SINH, GPA, HỌC PHÍ, HỌC BỔNG */
+        /* ================= TUYỂN SINH (LỌC NHANH TỔ HỢP) ================= */
         const majorsData = [
             { tt:1,code:'7480101',block:'V',name:'Khoa học máy tính',quota:80,combos:'A00, A01, C01, D01, X01, X05, X06, X25' },
             { tt:2,code:'7460108',block:'V',name:'Khoa học dữ liệu',quota:70,combos:'A00, A01, C01, D01, X01, X05, X06, X25' },
@@ -547,40 +700,144 @@
             { tt:21,code:'7380101',block:'III',name:'Luật',quota:80,combos:'C00, C03, D01, D14, D15, X70, X74, X78' },
             { tt:22,code:'7220201',block:'VII',name:'Ngôn ngữ Anh',quota:85,combos:'D01, D09, D10, D11, D14, D15, X25, X78' }
         ];
+        let activeCombo = '';
+        function selectCombo(c) {
+            activeCombo = c;
+            document.querySelectorAll('.combo-chip').forEach(b => b.classList.toggle('active', b.dataset.combo === c));
+            filterMajors();
+        }
         function renderMajors(list) {
             document.getElementById('majors-table-body').innerHTML = list.map(m => `<tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/40"><td class="py-2.5 px-3 text-center">${m.tt}</td><td class="py-2.5 px-3 font-mono font-bold text-ctut-600 dark:text-amber-300">${m.code}</td><td class="py-2.5 px-3 text-center">${m.block}</td><td class="py-2.5 px-4 font-semibold">${m.name}</td><td class="py-2.5 px-3 text-center font-bold text-emerald-600">${m.quota}</td><td class="py-2.5 px-4 text-xs">${m.combos}</td></tr>`).join('');
             document.getElementById('total-quota').textContent = list.reduce((s, x) => s + x.quota, 0).toLocaleString('vi-VN');
         }
         function filterMajors() {
             const kw = document.getElementById('major-search').value.toLowerCase().trim(), b = document.getElementById('major-block-filter').value;
-            renderMajors(majorsData.filter(m => (b === 'ALL' || m.block === b) && (m.name.toLowerCase().includes(kw) || m.code.toLowerCase().includes(kw) || m.combos.toLowerCase().includes(kw))));
+            renderMajors(majorsData.filter(m =>
+                (b === 'ALL' || m.block === b) &&
+                (!activeCombo || m.combos.includes(activeCombo)) &&
+                (m.name.toLowerCase().includes(kw) || m.code.toLowerCase().includes(kw) || m.combos.toLowerCase().includes(kw))
+            ));
         }
 
+        /* ================= BẢNG ĐIỂM & GPA (HỌC KỲ + CẢI THIỆN + JSON) ================= */
         let courses = [];
-        function loadCourses() { const s = localStorage.getItem('ctut-courses'); courses = s ? JSON.parse(s) : [{ name: 'Lập trình C/C++', credits: 3, score: 8.5 }, { name: 'Giải tích 1', credits: 3, score: 7.5 }]; renderCourses(); }
-        function conv(s) { return s>=8.5?{l:'A',g:4}:s>=8?{l:'B+',g:3.5}:s>=7?{l:'B',g:3}:s>=6.5?{l:'C+',g:2.5}:s>=5.5?{l:'C',g:2}:s>=5?{l:'D+',g:1.5}:s>=4?{l:'D',g:1}:{l:'F',g:0}; }
+        function loadCourses() {
+            try {
+                const s = safeGetStorage('ctut-courses');
+                courses = s ? JSON.parse(s) : [
+                    { sem: 'HK1', name: 'Lập trình C/C++', credits: 3, score: 8.5, ignored: false },
+                    { sem: 'HK1', name: 'Giải tích 1', credits: 3, score: 7.5, ignored: false }
+                ];
+            } catch {
+                courses = [];
+            }
+            renderCourses();
+        }
+        function conv(s) {
+            return s>=8.5?{l:'A',g:4}:s>=8?{l:'B+',g:3.5}:s>=7?{l:'B',g:3}:s>=6.5?{l:'C+',g:2.5}:s>=5.5?{l:'C',g:2}:s>=5?{l:'D+',g:1.5}:s>=4?{l:'D',g:1}:{l:'F',g:0};
+        }
         function renderCourses() {
+            const filterSem = document.getElementById('semester-filter').value;
             let tc = 0, s4 = 0, s10 = 0;
-            document.getElementById('courses-body').innerHTML = courses.map((c, i) => {
-                const r = conv(+c.score || 0), cr = +c.credits || 0, sc = +c.score || 0; tc += cr; s4 += r.g * cr; s10 += sc * cr;
-                return `<tr><td class="p-2"><input value="${c.name}" onchange="courses[${i}].name=this.value;renderCourses()" class="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-transparent"></td><td class="p-2"><input type="number" value="${cr}" onchange="courses[${i}].credits=+this.value;renderCourses()" class="w-16 text-center rounded border border-slate-200 dark:border-slate-700 bg-transparent"></td><td class="p-2"><input type="number" step="0.1" value="${sc}" onchange="courses[${i}].score=+this.value;renderCourses()" class="w-16 text-center rounded border border-slate-200 dark:border-slate-700 bg-transparent"></td><td class="text-center font-bold">${r.l}</td><td class="text-center font-bold">${r.g.toFixed(1)}</td><td class="text-center"><button onclick="courses.splice(${i},1);renderCourses()" class="text-rose-500"><i class="fa-solid fa-xmark"></i></button></td></tr>`;
-            }).join('');
+            let semTc = 0, semS4 = 0;
+
+            courses.forEach(c => {
+                if (c.ignored) return;
+                const cr = clamp(c.credits, 0, 20), sc = clamp(c.score, 0, 10), r = conv(sc);
+                tc += cr; s4 += r.g * cr; s10 += sc * cr;
+                if (filterSem === 'ALL' || c.sem === filterSem) { semTc += cr; semS4 += r.g * cr; }
+            });
+
+            const tbody = document.getElementById('courses-body');
+            tbody.innerHTML = '';
+            courses.forEach((c, i) => {
+                if (filterSem !== 'ALL' && c.sem !== filterSem) return;
+                const cr = clamp(c.credits, 0, 20), sc = clamp(c.score, 0, 10), r = conv(sc);
+                const tr = document.createElement('tr');
+                if (c.ignored) tr.className = 'opacity-50 line-through bg-slate-50 dark:bg-slate-800/30';
+                const opts = ['HK1','HK2','HK3','HK4','HK5','HK6','HK7','HK8'].map(h => `<option value="${h}" ${c.sem===h?'selected':''}>${h}</option>`).join('');
+                tr.innerHTML = `
+                    <td class="p-2"><select onchange="courses[${i}].sem=this.value;renderCourses()" class="px-1.5 py-1 rounded border border-slate-200 dark:border-slate-700 bg-transparent text-xs font-bold">${opts}</select></td>
+                    <td class="p-2"><input value="${escapeHTML(c.name)}" onchange="courses[${i}].name=this.value;renderCourses()" class="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-transparent"></td>
+                    <td class="p-2 text-center"><input type="number" min="0" max="20" value="${cr}" onchange="courses[${i}].credits=clamp(this.value,0,20);renderCourses()" class="w-16 text-center rounded border border-slate-200 dark:border-slate-700 bg-transparent"></td>
+                    <td class="p-2 text-center"><input type="number" min="0" max="10" step="0.1" value="${sc}" onchange="courses[${i}].score=clamp(this.value,0,10);renderCourses()" class="w-16 text-center rounded border border-slate-200 dark:border-slate-700 bg-transparent"></td>
+                    <td class="text-center font-bold">${r.l}</td>
+                    <td class="text-center font-bold">${r.g.toFixed(1)}</td>
+                    <td class="text-center"><input type="checkbox" ${c.ignored?'checked':''} onchange="courses[${i}].ignored=this.checked;renderCourses()" title="Bỏ qua môn này khi tính tích lũy"></td>
+                    <td class="text-center"><button onclick="courses.splice(${i},1);renderCourses()" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-xmark"></i></button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
             const g4 = tc ? s4 / tc : 0;
+            const g10 = tc ? s10 / tc : 0;
             document.getElementById('gpa-4').textContent = g4.toFixed(2);
-            document.getElementById('gpa-10').textContent = (tc ? s10 / tc : 0).toFixed(2);
+            document.getElementById('gpa-10').textContent = g10.toFixed(2);
             document.getElementById('total-credits').textContent = tc;
             document.getElementById('gpa-rank').textContent = tc ? (g4>=3.6?'Xuất sắc':g4>=3.2?'Giỏi':g4>=2.5?'Khá':g4>=2?'Trung bình':'Yếu') : 'Chưa có';
-            localStorage.setItem('ctut-courses', JSON.stringify(courses));
+            document.getElementById('sem-gpa-badge').textContent = filterSem === 'ALL'
+                ? `Tất cả: ${tc} TC • GPA ${g4.toFixed(2)}`
+                : `${filterSem}: ${semTc} TC • GPA ${(semTc ? semS4/semTc : 0).toFixed(2)}`;
+            safeSetStorage('ctut-courses', JSON.stringify(courses));
         }
-        function addCourseRow() { courses.push({ name: 'Môn mới', credits: 3, score: 7.0 }); renderCourses(); }
+        function addCourseRow() {
+            const sem = document.getElementById('semester-filter').value;
+            courses.push({ sem: sem === 'ALL' ? 'HK1' : sem, name: 'Môn học mới', credits: 3, score: 7.0, ignored: false });
+            renderCourses();
+        }
         function clearCourses() { if (confirm('Xóa toàn bộ bảng điểm?')) { courses = []; renderCourses(); closeModal('controlModal'); } }
         function exportToExcel() {
-            const ws = XLSX.utils.json_to_sheet(courses.map((c, i) => ({ STT: i+1, 'Học phần': c.name, 'Tín chỉ': c.credits, 'Hệ 10': c.score, 'Chữ': conv(+c.score).l, 'Hệ 4': conv(+c.score).g })));
+            const ws = XLSX.utils.json_to_sheet(courses.map((c, i) => ({ STT: i+1, 'Học kỳ': c.sem || 'HK1', 'Học phần': c.name, 'Tín chỉ': c.credits, 'Hệ 10': c.score, 'Chữ': conv(clamp(c.score,0,10)).l, 'Hệ 4': conv(clamp(c.score,0,10)).g, 'Bỏ qua': c.ignored ? 'Có' : 'Không' })));
             const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'BangDiem_CTUT'); XLSX.writeFile(wb, 'BangDiem_CTUT.xlsx');
         }
-        function calcTuition() { document.getElementById('tuition-result').textContent = ((+document.getElementById('tuition-credits').value||0)*(+document.getElementById('tuition-rate').value||0)).toLocaleString('vi-VN') + ' VNĐ'; }
+        function exportJSON() {
+            const blob = new Blob([JSON.stringify(courses, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'BangDiem_CTUT.json'; a.click();
+            showToast('Đã tải xuống file sao lưu JSON!');
+        }
+        function importJSON(e) {
+            const file = e.target.files?.[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(String(reader.result));
+                    if (!Array.isArray(data)) throw new Error();
+                    courses = data.map(x => ({ sem: x.sem || 'HK1', name: String(x.name || 'Môn học'), credits: clamp(x.credits, 0, 20), score: clamp(x.score, 0, 10), ignored: Boolean(x.ignored) }));
+                    renderCourses();
+                    showToast('Đã khôi phục bảng điểm từ JSON!');
+                } catch { showToast('File JSON không hợp lệ!'); }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        /* ================= WHAT-IF TARGET GPA ================= */
+        function calcTargetGPA() {
+            const currTC = clamp(document.getElementById('wi-curr-tc').value, 0, 300);
+            const currGPA = clamp(document.getElementById('wi-curr-gpa').value, 0, 4);
+            const nextTC = clamp(document.getElementById('wi-next-tc').value, 1, 60);
+            const target = clamp(document.getElementById('wi-target-gpa').value, 0, 4);
+            const needed = ((target * (currTC + nextTC)) - (currGPA * currTC)) / nextTC;
+            const box = document.getElementById('wi-result');
+            if (needed > 4.0) {
+                box.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-500 mr-1"></i>Không thể đạt <strong>${target.toFixed(2)}</strong> chỉ trong ${nextTC} TC tới (cần tới <strong>${needed.toFixed(2)}</strong> / 4.0). Hãy tăng số tín chỉ hoặc hạ mục tiêu.`;
+            } else if (needed <= 0) {
+                box.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>Bạn đã dư điểm để đạt mục tiêu <strong>${target.toFixed(2)}</strong>!`;
+            } else {
+                box.innerHTML = `Để đạt GPA tích lũy <strong>${target.toFixed(2)}</strong> sau ${nextTC} tín chỉ tới, bạn cần đạt trung bình tối thiểu <strong class="text-ctut-700 dark:text-amber-300 text-base">${needed.toFixed(2)} / 4.0</strong> trong kỳ tới.`;
+            }
+        }
+
+        /* ================= HỌC PHÍ & HỌC BỔNG ================= */
+        function calcTuition() {
+            const tc = clamp(document.getElementById('tuition-credits').value, 0, 40);
+            const rate = clamp(document.getElementById('tuition-rate').value, 0, 10000000);
+            document.getElementById('tuition-result').textContent = (tc * rate).toLocaleString('vi-VN') + ' VNĐ';
+        }
         function checkScholarship() {
-            const g = +document.getElementById('schol-gpa').value||0, d = +document.getElementById('schol-drl').value||0, el = document.getElementById('schol-result');
+            const g = clamp(document.getElementById('schol-gpa').value, 0, 4);
+            const d = clamp(document.getElementById('schol-drl').value, 0, 100);
+            const el = document.getElementById('schol-result');
             el.textContent = (g>=3.6&&d>=90)?'Đủ điều kiện xét học bổng loại Xuất sắc!':(g>=3.2&&d>=80)?'Đủ điều kiện xét học bổng loại Giỏi!':(g>=2.5&&d>=65)?'Đủ điều kiện xét học bổng loại Khá!':'Chưa đạt điều kiện (cần GPA ≥ 2.5 và ĐRL ≥ 65).';
         }
     </script>
